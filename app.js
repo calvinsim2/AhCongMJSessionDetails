@@ -14,3 +14,6 @@ document.querySelectorAll(".modal-open").forEach((openButton) => {
         }
     });
 });
+
+// Keep the footer year up to date automatically.
+document.getElementById("current-year").textContent = new Date().getFullYear();

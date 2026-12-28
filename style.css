@@ -14,6 +14,7 @@
     --radius: 14px;
     --page-top: #dcfce7;
     --page-bottom: #16a34a;
+    --footer-background: #bbf7d0;
     --peach-background: #fff1e6;
     --peach-light: #ffe5d0;
     --peach-dark: #ffcba4;
@@ -26,6 +27,16 @@ html {
     min-height: 100%;
     overflow-y: scroll;
     background: linear-gradient(to bottom, var(--page-top), var(--page-bottom));
+}
+
+/* At least as tall as the screen, so the footer can sit at the bottom.
+   flow-root keeps the h1's top margin inside, so it adds no extra height. */
+body {
+    display: flow-root;
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0 0.5rem;
 }
 
 h1 {
@@ -255,6 +266,18 @@ h1 {
 html:has(.modal[open]) {
     overflow: hidden;
     scrollbar-gutter: stable;
+}
+
+/* Sticky with top: 100vh pushes the footer to the bottom of a short page.
+   On a long page it simply follows the content. */
+.footer {
+    position: sticky;
+    top: 100vh;
+    /* The negative margin cancels the body's side margin, so the background reaches both edges. */
+    margin: 0 -0.5rem;
+    padding: 1rem 0.5rem;
+    background: var(--footer-background);
+    text-align: left;
 }
 
 /* Phones: smaller heading and tighter spacing, so everything fits. */
