@@ -64,13 +64,12 @@ h1 {
     min-width: 100%;
 }
 
-/* Three equal squares that shrink together and never wrap. */
+/* Three equal tiles that shrink together and never wrap. */
 .image-section img {
     flex: 1 1 0;
     min-width: 0;
-    aspect-ratio: 1;
+    aspect-ratio: 10 / 13;
     object-fit: contain;
-    border-radius: 8px;
 }
 
 .intro-description {

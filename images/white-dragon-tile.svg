@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 510">
+    <!-- Tile: two darker layers for depth, then the face -->
+    <rect x="34" y="28" width="356" height="482" rx="46" fill="#c1b6ab"/>
+    <rect x="16" y="14" width="358" height="480" rx="46" fill="#d1c8be"/>
+    <rect x="3" y="3" width="352" height="470" rx="44" fill="#fff5ea" stroke="#d1c8be" stroke-width="6"/>
+    <!-- White dragon: a plain blue double frame -->
+    <rect x="62" y="70" width="234" height="336" rx="14" fill="none" stroke="#2563a8" stroke-width="18"/>
+    <rect x="94" y="102" width="170" height="272" rx="6" fill="none" stroke="#2563a8" stroke-width="7"/>
+</svg>
