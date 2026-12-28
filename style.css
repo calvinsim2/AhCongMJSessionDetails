@@ -9,10 +9,16 @@
     --border: #383b52;
     --success: #86efac;
     --danger: #ec0c0c;
+    --danger-hover: #b91c1c;
     --warning: #fcd34d;
     --radius: 14px;
     --page-top: #dcfce7;
     --page-bottom: #16a34a;
+    --peach-background: #fff1e6;
+    --peach-light: #ffe5d0;
+    --peach-dark: #ffcba4;
+    --peach-header: #f7ad7c;
+    --peach-border: #c9784a;
 }
 
 /* min-height makes the gradient fill the screen even when the content is short. */
@@ -21,23 +27,128 @@ html {
     background: linear-gradient(to bottom, var(--page-top), var(--page-bottom));
 }
 
+h1 {
+    text-align: center;
+    /* Copies of the text, shifted 0.5px each way in the same colour, make the letters look thicker. */
+    text-shadow:
+        0.5px 0 currentColor,
+        -0.5px 0 currentColor,
+        0 0.5px currentColor,
+        0 -0.5px currentColor;
+}
+
 .intro-description {
     color: var(--danger);
     font-size: 1.125rem;
     line-height: 1.75rem;
     margin-top: 0.5rem;
+    text-align: center;
 }
 
+/* Payout table and its description */
+.payout-details {
+    margin: 0 auto;
+    width: fit-content;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 1rem;
+    text-align: center;
+    background: var(--peach-background);
+    border-radius: var(--radius);
+}
 
+/* These two sit directly on top of the table and share its lines, so they look
+   like its first rows. No bottom border: the next row down draws that line. */
+.payout-details-title,
+.payout-details-payment {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--peach-border);
+    border-bottom: none;
+}
+
+.payout-details-title {
+    background: var(--peach-header);
+}
+
+.payout-details-payment {
+    background: var(--peach-light);
+}
+
+/* Remove the default margins, which would leave extra space inside the rows. */
+.payout-details-title h2,
+.payout-details-payment p {
+    margin: 0;
+}
+
+#payout-details-table {
+    width: 100%;
+    /* Merge neighbouring cell borders into one line instead of two. */
+    border-collapse: collapse;
+}
+
+#payout-details-table th,
+#payout-details-table td {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--peach-border);
+    text-align: center;
+}
+
+#payout-details-table th {
+    background: var(--peach-header);
+}
+
+#payout-details-body tr:nth-child(odd) {
+    background: var(--peach-light);
+}
+
+#payout-details-body tr:nth-child(even) {
+    background: var(--peach-dark);
+}
+
+.payout-details-description{
+    text-align: left;
+    font-weight: bold; 
+    padding: 0;
+}
+
+.special-hands {
+    margin-top: 1rem;
+    text-align: center;
+}
+
+#open-special-hands {
+    padding: 0.75rem 1.5rem;
+    background: var(--surface);
+    color: var(--text);
+    border: 2px solid var(--surface);
+    border-radius: var(--radius);
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+#open-special-hands:hover {
+    background: var(--peach-dark);
+    color: var(--surface);
+}
+
+/* Visible outline for keyboard users who reach the button with Tab. */
+#open-special-hands:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 2px;
+}
 
 /* Modal */
 .modal {
+    /* Do not inherit the centering from .special-hands. */
+    text-align: left;
     width: min(90vw, 32rem);
     max-height: 80vh;
     padding: 0;
     background: var(--surface);
     color: var(--text);
-    border: 1px solid var(--border);
+    border: 2px solid var(--surface);
     border-radius: var(--radius);
 }
 
@@ -57,7 +168,7 @@ html {
     justify-content: space-between;
     align-items: center;
     padding: 1rem 1.25rem;
-    border-bottom: 1px solid var(--border);
+    background: var(--surface);
 }
 
 .modal-header h2 {
@@ -66,25 +177,60 @@ html {
 }
 
 .modal-close {
-    padding: 0 0.5rem;
-    background: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    background: var(--danger);
     border: none;
-    color: var(--text);
-    font-size: 2rem;
+    border-radius: 50%;
+    color: inherit;
+    font-size: 1.75rem;
     line-height: 1;
     cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
 }
 
 .modal-close:hover {
-    color: var(--primary-hover);
+    background: var(--danger-hover);
+}
+
+.modal-close:focus-visible {
+    outline: 2px solid var(--peach-dark);
 }
 
 /* The list scrolls, so the X button always stays in view. */
 .modal ul {
+    color: var(--surface);
     margin: 0;
-    padding: 1rem 1.25rem 1rem 2.5rem;
+    padding: 0;
+    list-style: none;
     overflow-y: auto;
-    line-height: 1.75;
+    line-height: 1.5;
+    scrollbar-color: var(--peach-border) var(--peach-background);
+}
+
+.modal li {
+    padding: 0.6rem 1.25rem;
+}
+
+.modal li:nth-child(odd) {
+    background: var(--peach-light);
+}
+
+.modal li:nth-child(even) {
+    background: var(--peach-dark);
+}
+
+/* Lines between the items, but not above the first one. */
+.modal li + li {
+    border-top: 1px solid var(--peach-border);
+}
+
+/* The last item is a note about the rules, not a hand. */
+.modal li:last-child {
+    background: var(--peach-header);
+    font-weight: bold;
+    text-align: center;
 }
 
 /* Stop the page behind from scrolling while a modal is open. */
