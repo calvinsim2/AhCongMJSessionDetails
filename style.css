@@ -49,6 +49,30 @@ h1 {
         0 -0.5px currentColor;
 }
 
+/* Shrinks to the width of the h1 text, so the images below can match it. */
+.page-header {
+    width: fit-content;
+    margin: 0 auto;
+}
+
+.image-section {
+    display: flex;
+    gap: 0.5rem;
+    /* Together these mean "be as wide as the header, but never make it wider",
+       so only the h1 decides the width. */
+    width: 0;
+    min-width: 100%;
+}
+
+/* Three equal squares that shrink together and never wrap. */
+.image-section img {
+    flex: 1 1 0;
+    min-width: 0;
+    aspect-ratio: 1;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
 .intro-description {
     color: var(--danger);
     font-size: 1.125rem;
