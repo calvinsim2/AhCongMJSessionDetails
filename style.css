@@ -1,0 +1,93 @@
+:root {
+    --background: #10121e;
+    --surface: #20233a;
+    --input-background: #151725;
+    --primary: #b8a4f7;
+    --primary-hover: #d0c0ff;
+    --text: #f4f4f8;
+    --muted: #b3b6c9;
+    --border: #383b52;
+    --success: #86efac;
+    --danger: #ec0c0c;
+    --warning: #fcd34d;
+    --radius: 14px;
+    --page-top: #dcfce7;
+    --page-bottom: #16a34a;
+}
+
+/* min-height makes the gradient fill the screen even when the content is short. */
+html {
+    min-height: 100%;
+    background: linear-gradient(to bottom, var(--page-top), var(--page-bottom));
+}
+
+.intro-description {
+    color: var(--danger);
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    margin-top: 0.5rem;
+}
+
+
+
+/* Modal */
+.modal {
+    width: min(90vw, 32rem);
+    max-height: 80vh;
+    padding: 0;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+/* Only apply flex while open, otherwise it would override the browser's
+   default "display: none" and the closed modal would always be visible. */
+.modal[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.modal::backdrop {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.modal-close {
+    padding: 0 0.5rem;
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    color: var(--primary-hover);
+}
+
+/* The list scrolls, so the X button always stays in view. */
+.modal ul {
+    margin: 0;
+    padding: 1rem 1.25rem 1rem 2.5rem;
+    overflow-y: auto;
+    line-height: 1.75;
+}
+
+/* Stop the page behind from scrolling while a modal is open. */
+html:has(.modal[open]) {
+    overflow: hidden;
+}

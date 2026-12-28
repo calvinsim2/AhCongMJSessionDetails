@@ -3,11 +3,87 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ah Cong MJ Session Details</title>
-    <link rel="stylesheet" href="style.css" />
+    <title>Ah Cong's Mahjong Session!</title>
+    <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-    <h1>Ah Cong MJ Session Details</h1>
+    <h1>Ah Cong's Mahjong Session!</h1>
+    <div class="intro-description">
+        <p>No Auto Table, tiles have to be shuffled manually.</p>
+    </div>
+
+    <div class="payout-details">
+        <table id="payout-details-table">
+            <thead>
+                <tr>
+                    <th>Tai</th>
+                    <th>Shooter Pays</th>
+                    <th>Zi Mo (自摸)</th>
+                </tr>
+            </thead>
+            <tbody id="payout-details-body">
+                <tr>
+                    <td>5</td>
+                    <td>40</td>
+                    <td>22 (per player)</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>20</td>
+                    <td>12 (per player)</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>11</td>
+                    <td>7 (per player)</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>7</td>
+                    <td>5 (per player)</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>4</td>
+                    <td>4 (per player)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="payout-details-description">
+            <p> Max Tai - 5 (doesn't matter if it's special hand, max is always 5)</p>
+            <p> Minimum 1 tai to be eligible to game.</p>
+        </div>
+    </div>
+
+    <div class="special-hands">
+        <button type="button" id="open-special-hands">View Special Hands</button>
+
+        <dialog id="special-hands-modal" class="modal" closedby="none" aria-labelledby="special-hands-title">
+            <div class="modal-header">
+                <h2 id="special-hands-title">Special Hands in effect</h2>
+                <button type="button" id="close-special-hands" class="modal-close" aria-label="Close">&times;</button>
+            </div>
+            <ul>
+                <li>天胡 (Max)</li>
+                <li>地胡 (Max)</li>
+                <li>人胡 (Max)</li>
+                <li>13 Wonders (Max)</li>
+                <li>7 pairs (3 tai)</li>
+                <li>Pong Pong Hu + 1 Suit (Max)</li>
+                <li>大三元 (Max)</li>
+                <li>小三元(3 tai)</li>
+                <li>大四喜 (Max)</li>
+                <li>小四喜(3 tai)</li>
+                <li>Terminal only pongs - (pongs consist of 1 & 9 only) (Max)</li>
+                <li>绿一色 (Max)</li>
+                <li>Ping hu (4 tai)</li>
+                <li>半色 (2 tai)</li>
+                <li>清一色 (4 tai)</li>
+                <li>** any other special hands NOT stated here are NOT in effect **</li>
+            </ul>
+        </dialog>
+    </div>
+    <script src="./app.js"></script>
 </body>
 </html>
-<script src="app.js"></script>
