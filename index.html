@@ -62,35 +62,97 @@
         </div>
     </div>
 
-    <div class="special-hands">
-        <button type="button" id="open-special-hands">View Special Hands</button>
+    <div class="modal-sections">
+        <div class="special-hands modal-section">
+            <button type="button" class="modal-open" data-modal-id="special-hands-modal">View Special Hands</button>
 
-        <dialog id="special-hands-modal" class="modal" closedby="none" aria-labelledby="special-hands-title">
-            <div class="modal-header">
-                <h2 id="special-hands-title">Special Hands in effect</h2>
-                <button type="button" id="close-special-hands" class="modal-close" aria-label="Close">&times;</button>
-            </div>
-            <ul>
-                <li>天胡 (Max)</li>
-                <li>地胡 (Max)</li>
-                <li>人胡 (Max)</li>
-                <li>13 Wonders (Max)</li>
-                <li>7 pairs (3 tai)</li>
-                <li>Pong Pong Hu + 1 Suit (Max)</li>
-                <li>大三元 (Max)</li>
-                <li>小三元(3 tai)</li>
-                <li>大四喜 (Max)</li>
-                <li>小四喜(3 tai)</li>
-                <li>Terminal only pongs - (pongs consist of 1 & 9 only) (Max)</li>
-                <li>Half-flushed Terminal only pongs - (pongs consist of 1 & 9 with any 大牌) (3 tai)</li>
-                <li>绿一色 (Max)</li>
-                <li>Ping hu (4 tai)</li>
-                <li>半色 (2 tai)</li>
-                <li>清一色 (4 tai)</li>
-                <li>** Special hands NOT stated in the list are NOT in effect</li>
-            </ul>
-        </dialog>
+            <dialog id="special-hands-modal" class="modal" closedby="none" aria-labelledby="special-hands-title">
+                <div class="modal-header">
+                    <h2 id="special-hands-title">Special Hands in effect</h2>
+                    <button type="button" class="modal-close" aria-label="Close">&times;</button>
+                </div>
+                <ul>
+                    <li>天胡 (Max)</li>
+                    <li>地胡 (Max)</li>
+                    <li>人胡 (Max)</li>
+                    <li>13 Wonders (Max)</li>
+                    <li>7 pairs (3 tai)</li>
+                    <li>Pong Pong Hu + 1 Suit (Max)</li>
+                    <li>大三元 (Max)</li>
+                    <li>小三元(3 tai)</li>
+                    <li>大四喜 (Max)</li>
+                    <li>小四喜(3 tai)</li>
+                    <li>Terminal only pongs - (pongs consist of 1 & 9 only) (Max)</li>
+                    <li>Half-flushed Terminal only pongs - (pongs consist of 1 & 9 with any 大牌) (3 tai)</li>
+                    <li>绿一色 (Max)</li>
+                    <li>Ping hu (4 tai)</li>
+                    <li>半色 (2 tai)</li>
+                    <li>清一色 (4 tai)</li>
+                    <li class="modal-note">** Special hands NOT stated in the list are NOT in effect</li>
+                </ul>
+            </dialog>
+        </div>
+
+        <div class="rules-in-effect modal-section">
+            <button type="button" class="modal-open" data-modal-id="rules-modal">View Rules</button>
+
+            <dialog id="rules-modal" class="modal" closedby="none" aria-labelledby="rules-title">
+                <div class="modal-header">
+                    <h2 id="rules-title">Rules in effect</h2>
+                    <button type="button" class="modal-close" aria-label="Close">&times;</button>
+                </div>
+                <ul>
+                    <li>门清 and 花上 / 杠上 + 1 tai, it CAN be solely used to game as well. </li>
+                    <li>自摸 does NOT + 1 tai.</li>
+                    <li>一炮三响 - payment have to made to each player according to how many tai they have.</li>
+                    <li>抢杠 + 1 tai to the winner, and the person who 杠 is considered as shooter and have to pay. (ONLY applicable to 明杠, 暗杠 cannot be snatched)</li>
+                    <li>暗杠 itself does not nullify 门清</li>
+                    <li>暗杠 tiles should be placed face UP for every player to see.</li>
+                    <li>过水牌 (applies to pong as well)</li>
+                    <li>海底捞针 + 1 tai</li>
+                    <li>NO penalty for incorrect call 'hu'. Simply close back the tiles.</li>
+                    <li>大相公 - if caught, the player will pay for ANY bites, 杠 for that round.</li>
+                </ul>
+            </dialog>
+        </div>
+
+        <div class="side-payments-in-effect modal-section">
+            <button type="button" class="modal-open" data-modal-id="side-payments-modal">View Side Payments</button>
+
+            <dialog id="side-payments-modal" class="modal" closedby="none" aria-labelledby="side-payments-title">
+                <div class="modal-header">
+                    <h2 id="side-payments-title">Side Payments in effect</h2>
+                    <button type="button" class="modal-close" aria-label="Close">&times;</button>
+                </div>
+                <ul>
+                    <li>If a player 明杠, the player who threw the tile is to pay $6, else everyone pay $2</li>
+                    <li>If a player 暗杠, all player pays him/her $4</li>
+                    <li>If a player draws two of their own number flower, each player have to pay $2 to him/her ($4 for 暗)</li>
+                    <li>If a player draws two of any OTHER player's flower, that player have to pay $2 to him/her ($4 for 暗)</li>
+                    <li>If a player draws 1,2,3,4 of the same colour flower, each player have to pay $5 to him/her ($10 for 暗)</li>
+                    <li>If a player draws their own spirit animal, each player have to pay him/her $2, doesn't matter if it's 明 or 暗</li>
+                    <li>If a animal bite occurrs, each player have to pay $2 to him/her ($4 for 暗)</li>
+                </ul>
+            </dialog>
+        </div>
+
+        <div class="misc-rules modal-section">
+            <button type="button" class="modal-open" data-modal-id="misc-rules-modal">View Misc Rules</button>
+
+            <dialog id="misc-rules-modal" class="modal" closedby="none" aria-labelledby="misc-rules-title">
+                <div class="modal-header">
+                    <h2 id="misc-rules-title">Misc Rules</h2>
+                    <button type="button" class="modal-close" aria-label="Close">&times;</button>
+                </div>
+                <ul>
+                    <li>Any other controversies that occurs during game, host will have the final say.</li>
+                    <li>Music will either be played via Spotify or Radio, depending on the host's preference.</li>
+                    <li>Rude behavior or insulting remarks will not be tolerated, I will send you out of the house.</li>
+                </ul>
+            </dialog>
+        </div>
     </div>
+
     <script src="./app.js"></script>
 </body>
 </html>

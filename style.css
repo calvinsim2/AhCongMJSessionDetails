@@ -24,6 +24,7 @@
 /* min-height makes the gradient fill the screen even when the content is short. */
 html {
     min-height: 100%;
+    overflow-y: scroll;
     background: linear-gradient(to bottom, var(--page-top), var(--page-bottom));
 }
 
@@ -111,13 +112,25 @@ h1 {
     padding: 0;
 }
 
-.special-hands {
-    margin-top: 1rem;
-    text-align: center;
+/* Holds all the modal buttons, two per row. */
+.modal-sections {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    max-width: 40rem;
+    margin: 1rem auto;
 }
 
-#open-special-hands {
-    padding: 0.75rem 1.5rem;
+/* Half the row each, minus half of the 1rem gap between them. */
+.modal-section {
+    flex: 0 0 calc(50% - 0.5rem);
+}
+
+.modal-open {
+    /* Fill the section, so buttons in a row match even if one wraps its text. */
+    width: 100%;
+    height: 100%;
+    padding: 0.75rem;
     background: var(--surface);
     color: var(--text);
     border: 2px solid var(--surface);
@@ -128,23 +141,26 @@ h1 {
     transition: background-color 0.2s, color 0.2s;
 }
 
-#open-special-hands:hover {
-    background: var(--peach-dark);
-    color: var(--surface);
+/* Only for devices with a mouse: on touch screens the hover colour sticks after a tap. */
+@media (hover: hover) {
+    .modal-open:hover {
+        background: var(--peach-dark);
+        color: var(--surface);
+    }
 }
 
 /* Visible outline for keyboard users who reach the button with Tab. */
-#open-special-hands:focus-visible {
+.modal-open:focus-visible {
     outline: 3px solid var(--text);
     outline-offset: 2px;
 }
 
 /* Modal */
 .modal {
-    /* Do not inherit the centering from .special-hands. */
-    text-align: left;
     width: min(90vw, 32rem);
     max-height: 80vh;
+    /* dvh follows the visible height as a phone's address bar shows and hides. */
+    max-height: 80dvh;
     padding: 0;
     background: var(--surface);
     color: var(--text);
@@ -177,8 +193,9 @@ h1 {
 }
 
 .modal-close {
-    width: 2.5rem;
-    height: 2.5rem;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
     padding: 0;
     background: var(--danger);
     border: none;
@@ -226,14 +243,48 @@ h1 {
     border-top: 1px solid var(--peach-border);
 }
 
-/* The last item is a note about the rules, not a hand. */
-.modal li:last-child {
+/* For an item that is a note about the list, not a normal entry. */
+.modal li.modal-note {
     background: var(--peach-header);
     font-weight: bold;
     text-align: center;
 }
 
-/* Stop the page behind from scrolling while a modal is open. */
+/* Stop the page behind from scrolling while a modal is open. The gutter keeps the
+   hidden scrollbar's space, so the page does not shift sideways. */
 html:has(.modal[open]) {
     overflow: hidden;
+    scrollbar-gutter: stable;
+}
+
+/* Phones: smaller heading and tighter spacing, so everything fits. */
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    .payout-details {
+        padding: 0.75rem;
+    }
+
+    #payout-details-table th,
+    #payout-details-table td {
+        padding: 0.5rem 0.25rem;
+    }
+
+    .modal-sections {
+        gap: 0.75rem;
+    }
+
+    .modal-section {
+        flex-basis: calc(50% - 0.375rem);
+    }
+
+    .modal-header {
+        padding: 0.75rem 1rem;
+    }
+
+    .modal li {
+        padding: 0.6rem 1rem;
+    }
 }
